@@ -28,17 +28,18 @@ Assemble a complete Pull Request (GitHub) or Merge Request (GitLab / Bitbucket /
 
 ## Step 2 — Pre-PR Quality Gates
 
-Check compliance with `.agents/standards/git-and-pr-standards.md`:
+Check compliance with `.agents/standards/git-and-pr-standards.md` (or `../../standards/git-and-pr-standards.md` from this plugin if not present in the repo):
 - **Tests & Linter:** Verify tests pass and code lints with zero errors.
 - **Hygiene:** Confirm temporary debug code and commented-out code were removed.
-- **Memory & Docs:** Ensure `.agents/memory/AI_HANDOFF.md` is updated and documentation reflects code changes.
+- **Memory & Docs:** Ensure `.agents/memory/AI_HANDOFF.md` is updated (if `.agents/memory/` is used in this repo) and documentation reflects code changes.
 - **Branch Up to Date:** Check if branch is rebased or updated against latest base branch.
+- **Plugin Version Check (if `.antigravity-plugin/plugin.json` or `plugin.json` exists):** Check whether `version` was incremented compared to `origin/<base>`.
 
 ---
 
 ## Step 3 — Draft Pull / Merge Request Content
 
-Using `.agents/templates/pull-request-template.md`:
+Using `.agents/templates/pull-request-template.md` (or `../../templates/pull-request-template.md` from this plugin if not present in the repo):
 - **PR / MR Title:** Formulate a Conventional Commit title matching the primary change (e.g., `feat(skills): add create-pr skill`).
 - **Summary:** Write 1-3 direct sentences summarizing what this change introduces and why.
 - **Related Issues:** Note issue numbers if applicable.
@@ -80,6 +81,10 @@ Before running any push commands, present a clean summary plan:
 ```
 
 > **MANDATORY GATE:** Stop and ask the user for confirmation. Do NOT execute `git push` or `gh pr create` until the user explicitly confirms (e.g. "yes" or "proceed").
+>
+> **Plugin Update Option (if `.antigravity-plugin/plugin.json` or `plugin.json` exists):** Ask whether the user also wants to:
+> 1. Bump `version` in `plugin.json` (patch/minor/major) before pushing (if not already bumped on this branch).
+> 2. Refresh the locally installed plugin (`agy plugin install .` now, or remind to run `agy plugin install <repo-url>` after the PR is merged).
 
 ---
 

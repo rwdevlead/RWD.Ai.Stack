@@ -12,7 +12,7 @@ Create a complete, standards-compliant Ansible role, playbook, `Makefile` `<targ
 
 ## Step 1 — Gather & Validate Inputs
 
-1. Read `.agents/standards/ansible-standards.md` and `.agents/standards/shared-config-standards.md`.
+1. Read `.agents/standards/ansible-standards.md` and `.agents/standards/shared-config-standards.md` (falling back to `../../standards/` from this plugin if not present in the repo).
 2. Confirm the role category (e.g., `apps`, `docker`, `proxmox`, `system_base`, `truenas`), role name, target inventory host/group, and whether Infisical secrets are needed.
 3. Propose the exact files to create/modify and wait for user confirmation before writing.
 
@@ -20,7 +20,7 @@ Create a complete, standards-compliant Ansible role, playbook, `Makefile` `<targ
 
 ## Step 2 — Scaffold Role, Playbook & Make Targets
 
-Using `.agents/templates/ansible-role-skeleton.md`:
+Using `.agents/templates/ansible-role-skeleton.md` (or `../../templates/ansible-role-skeleton.md` from this plugin):
 
 1. Create `iac/ansible/roles/<category>/<role>/`:
    - `defaults/main.yml` — role-prefixed constants (`<role>_*`) only; no hardcoded IPs/hostnames.
@@ -35,6 +35,6 @@ Using `.agents/templates/ansible-role-skeleton.md`:
 
 ## Step 3 — Document & Verify
 
-1. Write `iac/ansible/roles/<category>/<role>/README.md` using `.agents/templates/ansible-role-readme-template.md`.
+1. Write `iac/ansible/roles/<category>/<role>/README.md` using `.agents/templates/ansible-role-readme-template.md` (or `../../templates/ansible-role-readme-template.md` from this plugin).
 2. Update `iac/ansible/roles/README.md`, `iac/ansible/roles/<category>/README.md`, and `iac/ansible/playbooks/README.md`.
 3. With user approval, run `make <target>-check` against the target host/group to verify dry-run behavior cleanly.

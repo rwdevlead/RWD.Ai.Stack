@@ -1,30 +1,27 @@
 # AI_HANDOFF.md — Active Session Handoff
 
 ## Current Objective
-1. Synchronize and generalize the Ansible & Terraform IaC standards (`ansible-standards.md`, `terraform-standards.md`, `shared-config-standards.md`), templates (`ansible-role-readme-template.md`, `ansible-role-skeleton.md`, `terraform-module-readme-template.md`), and skills (`/new-ansible-role`, `/new-terraform-module`, `/add-infra-host`, `/secrets-audit`) across both layers of `RWD.Ai.Stack` (`.agents/` and `starter/.agents/`).
-2. Codify the **Secret & Configuration Isolation Standard** (`0600` `diff: false` `.env` files + `${SECRET_KEY}` variable substitution in `docker-compose.yml`) across `RWD.Ai.Stack`.
-3. Update `/project-ai-setup`, `/project-ai-refresh`, and root `README.md` to support conditional IaC discovery in the unified starter kit.
-4. Allow and prefer the GitHub CLI (`gh`) where appropriate in `git-and-pr-standards.md`, `workflow-standards.md`, and `/create-pr` alongside standard `git` commands.
+Convert `RWD.Ai.Stack` into an Antigravity plugin (`.antigravity-plugin/plugin.json`) while keeping Option A's dual-layer structure (`.agents/` + `starter/.agents/`) intact, and update skills, validation, and documentation to support plugin installation, lightweight project setup, plugin migration, and plugin release updates.
 
 ## Current Status
-All implementation tasks and validation checks (`./scripts/validate-templates.sh`) are complete with 0 errors. Branch `feature/iac-assets-and-gh-cli` has been committed, pushed to `origin`, and the Pull Request package has been prepared for human review and merge on GitHub.
+All plugin conversion tasks and validation checks (`./scripts/validate-templates.sh` + `agy plugin validate`) are complete with 0 errors. Remaining items in `TODO.md` are local branch cleanup after origin branch deletion and open-source contributor workflow notes.
 
 ## Active Tasks
 | Task | Status | Notes |
 | :--- | :--- | :--- |
-| Copy & Mirror Ansible/Terraform Standards, Templates, and Skills into `RWD.Ai.Stack` | Complete | Added 3 standards, 3 templates, and 4 skills to `.agents/` and `starter/.agents/`; updated `templates/README.md`, `skills/README.md`, and `scripts/validate-templates.sh` |
-| Codify Secret & Configuration Isolation Standard (`.env` `0600` + `diff: false` vs `docker-compose.yml` `${SECRET_KEY}`) | Complete | Updated `ansible-standards.md`, `coding-standards.md`, `ansible-role-skeleton.md`, `new-ansible-role/SKILL.md`, `secrets-audit/SKILL.md`, and `review/SKILL.md` in both `.agents/` and `starter/.agents/` |
-| Integrate GitHub CLI (`gh`) into Git & PR Standards and `/create-pr` | Complete | Updated `git-and-pr-standards.md`, `workflow-standards.md`, and `create-pr/SKILL.md` in both `.agents/` and `starter/.agents/` to prefer `gh pr create` / `gh pr edit` when `gh` is installed and authenticated, with comparison-URL fallback and mandatory human server-side merge |
-| Generalize Hardcoded `RWD.Infrastructure` Details in Standards & Skills | Complete | Replaced hardcoded org/node/VM/app names (`realworlddevelopers`, `pve-d01`, `pve-p01`, `pihole_instances`, etc.) with generic placeholders and `(e.g., ...)` examples across `.agents/` and `starter/.agents/` |
-| Add Smart IaC Discovery to `/project-ai-setup` and `/project-ai-refresh` | Complete | Updated `SKILL.md` and `checklist.md` for both skills (and `starter/` mirrors) to conditionally wire IaC standards and skills only when `iac/`, Terraform, or Ansible files are present |
-| Update Root `README.md` | Complete | Synchronized directory tree and asset inventory with all 9 standards, 8 templates, and 12 skills |
-| Validate, Branch, Commit & Open PR in `RWD.Ai.Stack` | Complete | Branch `feature/iac-assets-and-gh-cli` pushed to `origin` and PR package generated for server-side merge |
+| Create `.antigravity-plugin/plugin.json` manifest | Complete | Added multi-tool manifest pointing to `./starter/.agents/skills` |
+| Make skills plugin-aware (`standards/` & `templates/` resolution) | Complete | Updated all 12 skills in `.agents/skills/` and `starter/.agents/skills/` to resolve project `.agents/` first, falling back to `../../standards/` and `../../templates/` |
+| Update `/project-ai-setup` for lightweight plugin scaffolding | Complete | Scaffolds only project-owned files (`AGENTS.md`, `.agents/memory/*`, `.github/pull_request_template.md`) |
+| Update `/project-ai-refresh` with plugin migration support | Complete | Checks for customizations, preserves overrides, and removes redundant framework copies |
+| Update `/create-pr` with plugin version & refresh option | Complete | Checks `plugin.json` version bump in Step 2 and offers bump/refresh in Step 4 |
+| Update `scripts/validate-templates.sh`, `README.md`, and `TODO.md` | Complete | Added `agy plugin validate`, documented install/refresh/migration, checked off plugin TODOs |
+| Validate with `agy plugin validate .` & `./scripts/validate-templates.sh` | Complete | Passed with 0 errors (12 skills discovered) |
 
 ## Recent Progress
-- Integrated `gh` CLI support into `git-and-pr-standards.md`, `workflow-standards.md`, and `create-pr/SKILL.md` across both `.agents/` and `starter/.agents/`.
-- Generalized `ansible-standards.md`, `terraform-standards.md`, `shared-config-standards.md`, `new-ansible-role/SKILL.md`, `new-terraform-module/SKILL.md`, and `add-infra-host/SKILL.md` across both layers.
-- Updated `project-ai-setup` and `project-ai-refresh` (`SKILL.md` and `checklist.md` in both layers) for conditional IaC discovery.
-- Updated root `README.md` and verified 0 errors with `./scripts/validate-templates.sh`.
+- Created [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) for `rwd-ai-stack` v1.0.0.
+- Updated all 12 skills across `.agents/skills/` and `starter/.agents/skills/` to remove hardcoded local paths and resolve standards/templates project-first, plugin-fallback.
+- Added lightweight plugin setup to `/project-ai-setup`, migration support to `/project-ai-refresh`, and plugin version/refresh prompts to `/create-pr`.
+- Updated `scripts/validate-templates.sh`, `README.md`, and `TODO.md`, and verified with `./scripts/validate-templates.sh`.
 
 ## Immediate Next Action
-Run `/commit-cleanup` (create a feature branch off `main`, stage, commit, and push) and `/create-pr` to open the Pull Request.
+Review changes and run `/commit-cleanup` and `/create-pr` when ready to commit and open a PR (or address the remaining local branch cleanup item in `TODO.md`).

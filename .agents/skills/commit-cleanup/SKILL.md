@@ -43,8 +43,8 @@ Inspect modified files (`git status` / `git diff`) and perform cleanup:
 ## Step 3 — Memory & Verification
 
 - **Verify Implementation:** Run test suites or build scripts to confirm clean compilation and zero test failures.
-- **Update Memory State:** Run the `/handoff` skill to update [`.agents/memory/AI_HANDOFF.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/memory/AI_HANDOFF.md).
-- **Log Architectural Decisions:** Record new canonical decisions in [`.agents/memory/PROJECT_CONTEXT.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/memory/PROJECT_CONTEXT.md) if milestones were achieved.
+- **Update Memory State:** Run the `/handoff` skill to update `.agents/memory/AI_HANDOFF.md` (if `.agents/memory/` is used in this repo).
+- **Log Architectural Decisions:** Record new canonical decisions in `.agents/memory/PROJECT_CONTEXT.md` if milestones were achieved.
 
 ---
 
@@ -84,7 +84,7 @@ Only after explicit user confirmation:
    ```bash
    git add <file1> <file2> ...
    ```
-2. **Commit:** Follow [`.agents/templates/commit-template.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/templates/commit-template.md) for message format. Ensure bullet points and paragraphs are preserved without shell line-collapsing (use separate `-m` flags or a temporary message file):
+2. **Commit:** Follow `.agents/templates/commit-template.md` (or `../../templates/commit-template.md` from this plugin if not present in the repo) for message format. Ensure bullet points and paragraphs are preserved without shell line-collapsing (use separate `-m` flags or a temporary message file):
    ```bash
    git commit -m "<type>(<scope>): <concise subject>" -m "- Bullet 1
    - Bullet 2"

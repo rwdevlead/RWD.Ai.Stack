@@ -15,8 +15,8 @@ The goal is to surface hidden risks, weak assumptions, security flaws, maintaina
 ## Step 1 — Context & Target Gathering
 
 1. **Inspect Repository Context**:
-   - Read [`.agents/memory/PROJECT_CONTEXT.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/memory/PROJECT_CONTEXT.md) for architecture, tech stack, and canonical decisions.
-   - Review relevant project standards in [`.agents/standards/`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/standards/).
+   - Read `.agents/memory/PROJECT_CONTEXT.md` (if present) for architecture, tech stack, and canonical decisions.
+   - Review relevant project standards in `.agents/standards/` (or `../../standards/` from this plugin for any standard not overridden in the repo).
 
 2. **Identify Review Target**:
    - If an argument is provided (e.g. `/review path/to/file` or `/review plan-template.md`), inspect the target file or directory directly.
@@ -40,7 +40,7 @@ Evaluate the Review Brief from six completely independent viewpoints. Each revie
 
 #### 2. The Architect
 *Focus: Long-term structure, elegance, and standards compliance.*
-- Evaluate modularity, separation of concerns, scalability, and adherence to project standards in `.agents/standards/`.
+- Evaluate modularity, separation of concerns, scalability, and adherence to project standards (`.agents/standards/` or `../../standards/`).
 - Recommend structural improvements, decoupling strategies, or pattern alignments.
 
 #### 3. The Pragmatist

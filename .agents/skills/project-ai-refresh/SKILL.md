@@ -12,21 +12,21 @@ This skill synchronizes project AI guidance with the current framework while pre
 
 ## Required References
 
-Before making changes, read:
+Before making changes, read (checking `.agents/` in the target repo first, and falling back to `../../standards/` and `../../templates/` from this plugin when not present in the repo):
 
 - Root `AGENTS.md`, if present
-- `.agents/standards/memory-policy.md`
-- `.agents/standards/documentation-standards.md`
-- `.agents/standards/code-documentation-standards.md`
-- `.agents/standards/coding-standards.md`
-- `.agents/standards/workflow-standards.md`
-- `.agents/standards/git-and-pr-standards.md`
-- `.agents/standards/ansible-standards.md`, `.agents/standards/terraform-standards.md`, and `.agents/standards/shared-config-standards.md` *(conditionally, if the repository contains `iac/`, Terraform, or Ansible files)*
-- `.agents/templates/context-template.md`
-- `.agents/templates/handoff-template.md`
-- `.agents/skills/project-ai-refresh/checklist.md`
+- `memory-policy.md`
+- `documentation-standards.md`
+- `code-documentation-standards.md`
+- `coding-standards.md`
+- `workflow-standards.md`
+- `git-and-pr-standards.md`
+- `ansible-standards.md`, `terraform-standards.md`, and `shared-config-standards.md` *(conditionally, if the repository contains `iac/`, Terraform, or Ansible files)*
+- `context-template.md`
+- `handoff-template.md`
+- `checklist.md` (next to this `SKILL.md`)
 
-Read changed or newly added `.agents/standards/*`, `.agents/templates/*`, and `.agents/skills/*` files relevant to the refresh request.
+Read changed or newly added `standards/*`, `templates/*`, and `skills/*` files relevant to the refresh request.
 
 ## Required Workflow
 
@@ -56,7 +56,7 @@ Inspect:
 
 Treat repository source, tests, configuration, and current standards as more authoritative than old memory or handoff files.
 
-### Phase 3: Compare Against Current Framework
+### Phase 3: Compare Against Current Framework & Check Plugin Migration
 
 Identify:
 
@@ -65,6 +65,10 @@ Identify:
 - Contradictions between root `AGENTS.md` and `.agents/` standards
 - Memory entries that are stale, duplicated, or no longer sourced
 - Handoffs that should be updated or marked stale
+- **Plugin Migration (copied `.agents/` bundle):** If the repository contains copied `.agents/skills/`, `.agents/standards/`, `.agents/templates/`, or `.agents/examples/` from the original `RWD.Ai.Stack` library and the user wants to migrate to the `rwd-ai-stack` plugin:
+  1. Compare those copied files against the plugin's bundled copies (`../../skills/`, `../../standards/`, `../../templates/`) to detect any project-specific customizations.
+  2. List any customized files to preserve as project overrides, and list the unmodified redundant framework copies proposed for removal (since workspace `.agents/skills/` would otherwise shadow the plugin).
+  3. Confirm with the user before deleting any files (skip removal if the repository intentionally retains `.agents/` for non-Antigravity tools).
 
 Do not rewrite valid project-specific facts simply because wording differs from the template.
 

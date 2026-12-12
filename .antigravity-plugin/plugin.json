@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "rwd-ai-stack",
+  "displayName": "RWD AI Stack",
+  "version": "1.0.0",
+  "description": "Reusable AI skills, coding standards, IaC workflows, and project setup templates for software and infrastructure repositories.",
+  "author": {
+    "name": "rwdevlead",
+    "url": "https://github.com/rwdevlead"
+  },
+  "repository": "https://github.com/rwdevlead/RWD.Ai.Stack",
+  "skills": [
+    "./starter/.agents/skills"
+  ],
+  "suggestedPrompts": [
+    "Set up AI instructions and memory files for this project using /project-ai-setup",
+    "Run a multi-perspective code and architecture review using /review",
+    "Clean up, validate, and commit my changes using /commit-cleanup"
+  ]
+}

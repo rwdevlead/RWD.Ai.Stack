@@ -12,7 +12,7 @@ Create a reusable Terraform module under `iac/terraform/modules/<provider>/<modu
 
 ## Step 1 — Gather & Validate Inputs
 
-1. Read `.agents/standards/terraform-standards.md` and `.agents/standards/shared-config-standards.md`.
+1. Read `.agents/standards/terraform-standards.md` and `.agents/standards/shared-config-standards.md` (falling back to `../../standards/` from this plugin if not present in the repo).
 2. Confirm the provider category (e.g., `proxmox` or `github`), `kebab-case` module name, required inputs, outputs, and any lifecycle/provider constraints.
 3. Propose the file plan and wait for user approval before editing.
 
@@ -25,7 +25,7 @@ Create `iac/terraform/modules/<provider>/<module-name>/`:
 1. `main.tf` — Declare `required_providers` without `provider` or `cloud` blocks; add inline "why" comments on `lifecycle { ignore_changes }`, `depends_on`, or provider workarounds.
 2. `variables.tf` — Add a clear `description` to every variable, mark secrets `sensitive = true`, and avoid hardcoded environment IPs/IDs.
 3. `outputs.tf` — Add a `description` to every output and explain any non-obvious indexing (such as `ipv4_addresses[1][0]`).
-4. `README.md` — Follow `.agents/templates/terraform-module-readme-template.md` with features, usage example, inputs table, outputs table, and notes.
+4. `README.md` — Follow `.agents/templates/terraform-module-readme-template.md` (or `../../templates/terraform-module-readme-template.md` from this plugin) with features, usage example, inputs table, outputs table, and notes.
 
 ---
 
