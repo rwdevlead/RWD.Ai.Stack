@@ -6,7 +6,7 @@ argument-hint: "[file, module, or function to refactor]"
 
 # Purpose
 
-The `/refactor-code` skill performs safe, controlled code refactoring for **{{PROJECT_NAME}}**. It focuses on improving maintainability, reducing cognitive complexity, and eliminating technical debt without altering public API contracts or introducing unrequested features.
+The `/refactor-code` skill performs safe, controlled code refactoring. It focuses on improving maintainability, reducing cognitive complexity, and eliminating technical debt without altering public API contracts or introducing unrequested features.
 
 ---
 
@@ -30,7 +30,7 @@ Apply targeted, high-leverage refactoring patterns:
 - **Reduce Complexity:** Extract deeply nested logic into private helper functions.
 - **Eliminate Duplication:** Consolidate redundant logic and repetitive conditionals.
 - **Improve Naming:** Rename cryptic variables, parameters, and functions to be self-documenting.
-- **Decouple Dependencies:** Align implementation with clean architecture standards in `.agents/standards/coding-standards.md`.
+- **Decouple Dependencies:** Align implementation with clean architecture standards in `.agents/standards/coding-standards.md` (or `../../standards/coding-standards.md` from this plugin if not present in the repo).
 - **Preserve Behavior:** Ensure error handling and edge case behavior remain identical to the original implementation.
 
 ---

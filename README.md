@@ -10,6 +10,8 @@ RWD.Ai.Stack uses a **Dual-Layer Repository Structure**:
 
 ```text
 RWD.Ai.Stack/
+├── .antigravity-plugin/
+│   └── plugin.json                    # Antigravity plugin manifest
 ├── README.md                          # Framework documentation for THIS repository
 ├── AGENTS.md                          # Working rules for AI agents maintaining THIS repo
 ├── scripts/                           # Helper & validation scripts (init-project.sh, validate-templates.sh)
@@ -49,7 +51,50 @@ Both this repository and projects bootstrapped with `starter/` use a standardize
 
 ---
 
-## Quick Start: Using the Starter Kit in a New Project
+## Quick Start: Using as an Antigravity Plugin
+
+### 1. Install the Plugin (One-Time Setup)
+
+Install `RWD.Ai.Stack` globally so all 12 skills are available in every repository without copying skill files into each project:
+
+```bash
+# Install from GitHub
+agy plugin install https://github.com/rwdevlead/RWD.Ai.Stack
+
+# Or install from a local clone
+agy plugin install /path/to/RWD.Ai.Stack
+```
+
+**Optional — Automatic Local Updates via Symlink:**
+If you maintain a local clone and want `git pull` or local edits to take effect automatically in new `agy` sessions without re-running `agy plugin install`:
+
+```bash
+ln -s /path/to/RWD.Ai.Stack ~/.gemini/config/plugins/rwd-ai-stack
+```
+
+### 2. Start a New Project
+
+1. Open `agy` in your new repository.
+2. Run `/project-ai-setup`. It inspects the repository and scaffolds only the **project-owned** files not supplied by the plugin (`AGENTS.md`, `.agents/memory/PROJECT_CONTEXT.md`, `.agents/memory/AI_HANDOFF.md`, and `.github/pull_request_template.md`).
+3. Commit those files. Skills (`/review`, `/commit-cleanup`, `/create-pr`, `/handoff`, etc.) resolve any project overrides in `.agents/` first and fall back to the plugin's bundled standards and templates.
+
+### 3. Refresh When the Plugin Updates
+
+1. **Update the plugin on your machine:**
+   - If installed via `agy plugin install`, re-run `agy plugin install https://github.com/rwdevlead/RWD.Ai.Stack` (or update via `/plugin` in `agy`).
+   - If symlinked to your local clone, run `git pull` in `RWD.Ai.Stack`.
+2. **Start a new `agy` session** so the updated plugin skills are loaded.
+3. **Sync project-owned files (when standards/templates change):** Run `/project-ai-refresh` inside your project to align `AGENTS.md` and `.agents/memory/PROJECT_CONTEXT.md` with any updated standards.
+
+### 4. Migrate an Existing Project (From Copied `.agents/` Bundle)
+
+If an existing project already has `.agents/skills/`, `.agents/standards/`, and `.agents/templates/` copied from the original starter kit:
+- Workspace `.agents/skills/` takes precedence over global plugins, so Antigravity would otherwise keep using the old copied skills.
+- Run `/project-ai-refresh` in that project. It checks for project-specific customizations to preserve, removes unmodified redundant framework copies (`.agents/skills/`, `.agents/standards/`, `.agents/templates/`, `.agents/examples/`), and keeps your project-owned `AGENTS.md`, `.agents/memory/*`, and `.github/pull_request_template.md`.
+
+---
+
+## Quick Start: Using the Starter Kit in a New Project (Multi-Tool / Non-Plugin)
 
 1. **Initialize or Copy the `starter/` directory** into your target software project:
    ```bash

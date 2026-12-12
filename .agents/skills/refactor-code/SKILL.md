@@ -30,7 +30,7 @@ Apply targeted, high-leverage refactoring patterns:
 - **Reduce Complexity:** Extract deeply nested logic into private helper functions.
 - **Eliminate Duplication:** Consolidate redundant logic and repetitive conditionals.
 - **Improve Naming:** Rename cryptic variables, parameters, and functions to be self-documenting.
-- **Decouple Dependencies:** Align implementation with clean architecture standards in [`.agents/standards/coding-standards.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/standards/coding-standards.md).
+- **Decouple Dependencies:** Align implementation with clean architecture standards in `.agents/standards/coding-standards.md` (or `../../standards/coding-standards.md` from this plugin if not present in the repo).
 - **Preserve Behavior:** Ensure error handling and edge case behavior remain identical to the original implementation.
 
 ---
@@ -40,6 +40,6 @@ Apply targeted, high-leverage refactoring patterns:
 1. **Run Test Suites**:
    - Execute unit tests and build checks to verify zero regressions.
 2. **Document Architectural Changes**:
-   - If the refactor introduces structural changes, record them in [`.agents/memory/PROJECT_CONTEXT.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/memory/PROJECT_CONTEXT.md).
+   - If the refactor introduces structural changes, record them in `.agents/memory/PROJECT_CONTEXT.md`.
 3. **Summary**:
    - Provide a concise summary of files refactored, improvements made, and test results.

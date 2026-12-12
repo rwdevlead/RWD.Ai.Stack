@@ -12,19 +12,19 @@ This skill creates the initial project AI operating surface. It must inspect the
 
 ## Required References
 
-Before making changes, read:
+Before making changes, read (checking `.agents/` in the target repo first, and falling back to `../../standards/` and `../../templates/` from this plugin when not present in the repo):
 
 - `AGENTS.md` (root, if present)
-- `.agents/standards/memory-policy.md`
-- `.agents/standards/documentation-standards.md`
-- `.agents/standards/code-documentation-standards.md`
-- `.agents/standards/coding-standards.md`
-- `.agents/standards/workflow-standards.md`
-- `.agents/standards/git-and-pr-standards.md`
-- `.agents/standards/ansible-standards.md`, `.agents/standards/terraform-standards.md`, and `.agents/standards/shared-config-standards.md` *(conditionally, if the repository contains `iac/`, Terraform, or Ansible files)*
-- `.agents/templates/context-template.md`
-- `.agents/templates/handoff-template.md`
-- `.agents/skills/project-ai-setup/checklist.md`
+- `memory-policy.md`
+- `documentation-standards.md`
+- `code-documentation-standards.md`
+- `coding-standards.md`
+- `workflow-standards.md`
+- `git-and-pr-standards.md`
+- `ansible-standards.md`, `terraform-standards.md`, and `shared-config-standards.md` *(conditionally, if the repository contains `iac/`, Terraform, or Ansible files)*
+- `context-template.md`
+- `handoff-template.md`
+- `checklist.md` (next to this `SKILL.md`)
 
 ## Required Workflow
 
@@ -46,13 +46,14 @@ Do not infer durable facts from naming alone when repository files can verify th
 
 ### Phase 2: Determine Needed Files
 
-Decide which files are missing or stale:
+Decide which project-owned files are missing or stale:
 
 - Root `AGENTS.md`
 - `.agents/memory/PROJECT_CONTEXT.md`
 - `.agents/memory/AI_HANDOFF.md` (only if active session continuation state exists)
+- `.github/pull_request_template.md` (optional, if the repository uses GitHub PR templates)
 
-Create only the files needed for the requested setup.
+Create only the project-owned files needed for the requested setup. When running from the `rwd-ai-stack` plugin, do **not** copy `.agents/skills/`, `.agents/standards/`, or `.agents/templates/` into the target repository—the plugin supplies them globally.
 
 ### Phase 3: Create Or Update Root Instructions
 
@@ -72,7 +73,7 @@ If an existing root `AGENTS.md` is present, preserve valid project-specific guid
 
 ### Phase 4: Create Or Update Project Context Memory
 
-Use `.agents/templates/context-template.md` for `.agents/memory/PROJECT_CONTEXT.md`.
+Use `context-template.md` (from `.agents/templates/` or this plugin's `../../templates/`) for `.agents/memory/PROJECT_CONTEXT.md`.
 
 Record only durable verified facts:
 
@@ -89,7 +90,7 @@ Do not store secrets, credentials, tokens, personal preferences, chat transcript
 
 ### Phase 5: Create Active Handoff (If Applicable)
 
-Use `.agents/templates/handoff-template.md` for `.agents/memory/AI_HANDOFF.md` only if active continuation state remains after setup.
+Use `handoff-template.md` (from `.agents/templates/` or this plugin's `../../templates/`) for `.agents/memory/AI_HANDOFF.md` only if active continuation state remains after setup.
 
 Do not create a handoff for completed, self-contained setup tasks.
 

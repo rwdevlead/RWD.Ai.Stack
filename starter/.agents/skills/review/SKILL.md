@@ -6,21 +6,21 @@ argument-hint: "[code, design, plan, PR, or architecture target]"
 
 # Purpose
 
-The `/review` skill provides an independent, multi-perspective technical evaluation of code, plans, pull requests, or architecture designs for **{{PROJECT_NAME}}** before committing to implementation.
+Standard AI responses tend to be overly agreeable. The `/review` skill intentionally challenges proposals, code changes, and architectural designs through a multi-perspective technical review panel before significant development time or effort is invested.
 
-The goal is to surface hidden risks, weak assumptions, security vulnerabilities, maintainability bottlenecks, and architectural debt early.
+The goal is to surface hidden risks, weak assumptions, security flaws, maintainability bottlenecks, and architectural debt early.
 
 ---
 
 ## Step 1 — Context & Target Gathering
 
 1. **Inspect Repository Context**:
-   - Read `.agents/memory/PROJECT_CONTEXT.md` for architecture, tech stack, and project goals.
-   - Review relevant project standards in `.agents/standards/` (e.g., `coding-standards.md`, `workflow-standards.md`).
+   - Read `.agents/memory/PROJECT_CONTEXT.md` (if present) for architecture, tech stack, and canonical decisions.
+   - Review relevant project standards in `.agents/standards/` (or `../../standards/` from this plugin for any standard not overridden in the repo).
 
 2. **Identify Review Target**:
-   - If an argument is provided (e.g. `/review src/auth.ts` or `/review docs/plan.md`), inspect the target file or directory directly.
-   - If un-argumented, inspect current git status / diff or ask the user to specify what to review.
+   - If an argument is provided (e.g. `/review path/to/file` or `/review plan-template.md`), inspect the target file or directory directly.
+   - If un-argumented, review recent git status / diff or ask the user to specify what to review.
 
 3. **Build the Brief**:
    - Summarize the target, intent, and primary constraints into a single concise Review Brief.
@@ -29,7 +29,7 @@ The goal is to surface hidden risks, weak assumptions, security vulnerabilities,
 
 ## Step 2 — Convene the Review Panel
 
-Evaluate the Review Brief from six completely independent viewpoints against project standards:
+Evaluate the Review Brief from six completely independent viewpoints. Each reviewer must evaluate the proposal against project standards and return an independent assessment.
 
 ### Panel Viewpoints
 
@@ -40,7 +40,7 @@ Evaluate the Review Brief from six completely independent viewpoints against pro
 
 #### 2. The Architect
 *Focus: Long-term structure, elegance, and standards compliance.*
-- Evaluate modularity, separation of concerns, scalability, and adherence to project standards in `.agents/standards/`.
+- Evaluate modularity, separation of concerns, scalability, and adherence to project standards (`.agents/standards/` or `../../standards/`).
 - Recommend structural improvements, decoupling strategies, or pattern alignments.
 
 #### 3. The Pragmatist
@@ -73,7 +73,7 @@ Synthesize all six panel perspectives into a unified recommendation. Do not simp
 Format output as follows:
 
 ```markdown
-# Technical Review Verdict — {{PROJECT_NAME}}
+# Technical Review Verdict
 
 ## Recommendation: [ APPROVE | REVISE | REDESIGN ]
 **Overall Confidence:** [ Low | Medium | High ]  

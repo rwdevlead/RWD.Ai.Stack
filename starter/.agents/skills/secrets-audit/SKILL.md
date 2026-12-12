@@ -12,7 +12,7 @@ Audit Terraform, Ansible, and root configuration files for values that belong in
 
 ## Step 1 — Scan Target Scope
 
-Read `.agents/standards/shared-config-standards.md`, `.agents/standards/ansible-standards.md`, and `.agents/standards/terraform-standards.md`.
+Read `.agents/standards/shared-config-standards.md`, `.agents/standards/ansible-standards.md`, and `.agents/standards/terraform-standards.md` (falling back to `../../standards/` from this plugin if not present in the repo).
 
 Inspect the target scope (default: `iac/`, `.env.example`, `Makefile`, root scripts) for:
 1. Hardcoded passwords, API tokens, private keys, webhook URLs containing tokens, or personal/PII email addresses.

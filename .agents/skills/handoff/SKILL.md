@@ -12,10 +12,10 @@ When the user triggers `/handoff` or ends a session:
 
 1. **Review Session Progress:**
    - Review recent user prompts, decisions, and file modifications.
-   - Follow `.agents/standards/memory-policy.md`.
+   - Follow `.agents/standards/memory-policy.md` (or `../../standards/memory-policy.md` from this plugin if not present in the repo).
 
 2. **Update Active Session Memory:**
-   - Update `.agents/memory/AI_HANDOFF.md` using the 5-section handoff template (`.agents/templates/handoff-template.md`):
+   - Update `.agents/memory/AI_HANDOFF.md` using the 5-section handoff template (`.agents/templates/handoff-template.md`, or `../../templates/handoff-template.md` from this plugin):
      - `## Current Objective`
      - `## Current Status`
      - `## Active Tasks` (Update task status: Pending, In Progress, Complete, Blocked)

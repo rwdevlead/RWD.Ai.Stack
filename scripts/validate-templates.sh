@@ -87,13 +87,26 @@ find .agents starter/.agents -name "SKILL.md" | while read -r skill_file; do
 done
 
 # Check 3: Mustache Placeholder Syntax
-echo "  [3/3] Checking Starter Kit Template Placeholders..."
+echo "  [3/4] Checking Starter Kit Template Placeholders..."
 
 grep -rn "{{[A-Z_]*}}" starter/ | while read -r match; do
   file=$(echo "$match" | cut -d: -f1)
   line=$(echo "$match" | cut -d: -f2)
   echo "  ✓ Placeholder found in $file:$line"
 done
+
+# Check 4: Antigravity Plugin Manifest & Skills
+echo "  [4/4] Validating Antigravity Plugin..."
+if command -v agy >/dev/null 2>&1; then
+  if agy plugin validate "$FRAMEWORK_ROOT"; then
+    echo "  ✓ Plugin validation passed"
+  else
+    echo "  ❌ Plugin validation failed"
+    ERRORS=$((ERRORS + 1))
+  fi
+else
+  echo "  ⚠ 'agy' CLI not found; skipping plugin validation"
+fi
 
 echo ""
 if [ "$ERRORS" -gt 0 ]; then

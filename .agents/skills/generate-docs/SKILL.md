@@ -17,8 +17,8 @@ The `/generate-docs` skill synchronizes project documentation, README files, API
    - Ground Rule: **The implementation is the single source of truth.** Never invent non-existent behavior or document features that are not implemented.
 
 2. **Check Documentation Standards**:
-   - Review [`.agents/standards/documentation-standards.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/standards/documentation-standards.md) for Markdown formatting and structure rules.
-   - Review [`.agents/standards/code-documentation-standards.md`](file:///Users/ka8kgj/Documents/Source/RWD.Ai.Stack/.agents/standards/code-documentation-standards.md) for docstring and inline comment standards.
+   - Review `.agents/standards/documentation-standards.md` (or `../../standards/documentation-standards.md` from this plugin if not present in the repo) for Markdown formatting and structure rules.
+   - Review `.agents/standards/code-documentation-standards.md` (or `../../standards/code-documentation-standards.md` from this plugin) for docstring and inline comment standards.
 
 ---
 

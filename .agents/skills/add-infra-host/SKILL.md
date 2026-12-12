@@ -12,7 +12,7 @@ Add a new VM or physical host across the single source of truth (`iac/shared/inf
 
 ## Step 1 — Confirm Topology Details
 
-1. Read `.agents/standards/shared-config-standards.md` and `iac/shared/infrastructure.yml`.
+1. Read `.agents/standards/shared-config-standards.md` (or `../../standards/shared-config-standards.md` from this plugin if not present in the repo) and `iac/shared/infrastructure.yml`.
 2. Confirm with the user (never guess):
    - Hostname (e.g., `<env>-<role>-<nn>`), static IPv4 address, Proxmox node (e.g., `<node>`), and VM ID.
    - Terraform module parameters (template, cores, memory, disk size, `vm_on_boot`).
