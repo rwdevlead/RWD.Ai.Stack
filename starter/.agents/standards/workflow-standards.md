@@ -35,7 +35,7 @@ Before writing or modifying code, inspect repository state:
 
 ### Phase 4: Empirical Verification
 1. **Never declare success without empirical evidence** when implementing functional changes.
-2. Run automated test suites, build checks, and linters. Skip running full builds and unit tests if changes are strictly limited to comments or documentation.
+2. Run automated test suites, build checks, linters, and any configured static analysis / SAST tools (e.g., CodeQL CLI, Semgrep, language security linters) after verifying tool availability (`command -v <cli>`). Skip running full builds, unit tests, and SAST scans if changes are strictly limited to comments or documentation.
 3. Verify that zero regressions were introduced.
 
 ### Phase 5: Handoff & Memory Sync
@@ -71,7 +71,7 @@ Follow `.agents/standards/git-and-pr-standards.md` for full git and pull/merge r
 
 A task or feature is considered **Done** only when:
 - [ ] Code builds cleanly with no errors.
-- [ ] Automated tests pass.
+- [ ] Automated tests and configured static analysis / SAST checks pass.
 - [ ] Existing codebase conventions and documentation standards are followed.
 - [ ] Project documentation and `.agents/memory/` files are updated.
 - [ ] No temporary files or debug artifacts are left behind.

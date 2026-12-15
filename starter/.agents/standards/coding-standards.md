@@ -18,6 +18,7 @@ This document defines the core code quality, architecture, and implementation st
 - **Explicit Parameter Validation:** Validate inputs at function and API boundaries.
 - **No Silent Error Swallowing:** Do not wrap code in empty `try/catch` blocks or return generic fallbacks without logging or re-throwing appropriate errors.
 - **Null & Boundary Safety:** Check object state and array bounds before dereferencing properties or accessing elements.
+- **Static Analysis & Taint-Safe Coding:** Write code that passes SAST and data-flow analysis (e.g., CodeQL, Semgrep, Bandit, Checkov) cleanly. Keep source-to-sink data flow explicit, sanitize or validate untrusted inputs at boundaries, and use parameterized queries or safe APIs to prevent injection, path traversal, SSRF, unsafe deserialization, and XSS.
 - **Secret & Configuration Isolation:** Never interpolate plaintext secrets, API tokens, or credentials directly into general configuration or orchestration templates (such as `docker-compose.yml` or application manifests) where diff/log suppression (`diff: false`, `no_log: true`) would hide non-secret configuration changes. Isolate secrets into dedicated, permission-restricted environment/secret files (`0600`, diff-suppressed) and reference them via variable substitution (`${SECRET_KEY}`) in the main configuration file so configuration diffs remain visible without exposing secrets.
 
 ---
@@ -33,7 +34,7 @@ This document defines the core code quality, architecture, and implementation st
 ## 4. Testability & Empirical Verification
 
 - **Write Testable Code:** Pure functions, dependency injection, and decoupled interfaces should be favored to ensure unit testability.
-- **Verification Mandatory:** Never declare code changes complete without executing available build scripts, unit tests, and linters.
+- **Verification Mandatory:** Never declare code changes complete without executing available build scripts, unit tests, linters, and configured static analysis / SAST tools.
 - **Regression Prevention:** Ensure existing unit test suites pass cleanly after code modifications.
 
 ---

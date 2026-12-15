@@ -27,4 +27,5 @@
 - [ ] Code follows project coding standards and comment guidelines.
 - [ ] Debug logging and dead code removed.
 - [ ] Relevant documentation and memory files (`AI_HANDOFF.md`) updated.
+- [ ] Static analysis / security checks (e.g., CodeQL, SAST) pass with no new high-severity findings.
 - [ ] No secrets or unintended configuration files committed.

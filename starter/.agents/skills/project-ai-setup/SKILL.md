@@ -41,8 +41,14 @@ Inspect repository files before writing:
 - Source and test folders
 - Infrastructure-as-Code (IaC) folders or files (`iac/`, Terraform `*.tf`, Ansible `playbooks/`, `roles/`, `inventories/`, `iac/shared/infrastructure.yml`)
 - CI and build/test configuration
+- Static analysis / SAST configuration (`.github/workflows/codeql*.yml`, `.semgrep*`, `sonar-project.properties`, `.bandit`, `checkov`, or security CI jobs)
 
 Do not infer durable facts from naming alone when repository files can verify them.
+
+If no static analysis / SAST configuration is detected, offer the user three choices and follow their response before finishing setup:
+1. **Add now:** Scaffold a starter workflow/config (e.g., `.github/workflows/codeql.yml` tailored to the detected stack).
+2. **Add to TODO list:** Add a follow-up item to `TODO.md` (create `TODO.md` if needed).
+3. **Ignore:** Skip adding SAST tooling and record `None configured` in `PROJECT_CONTEXT.md`.
 
 ### Phase 2: Determine Needed Files
 

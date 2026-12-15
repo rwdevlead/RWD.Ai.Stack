@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "rwd-ai-stack",
   "displayName": "RWD AI Stack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Reusable AI skills, coding standards, IaC workflows, and project setup templates for software and infrastructure repositories.",
   "author": {
     "name": "rwdevlead",

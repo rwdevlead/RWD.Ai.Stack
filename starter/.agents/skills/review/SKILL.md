@@ -49,8 +49,9 @@ Evaluate the Review Brief from six completely independent viewpoints. Each revie
 - Identify opportunities to simplify, scope-cut, or reach MVP faster.
 
 #### 4. The Security & Reliability Specialist
-*Focus: Operational safety and resilience.*
-- Evaluate input validation, state bounds, error handling, failure isolation, and security risks.
+*Focus: Operational safety, static analysis readiness, and resilience.*
+- Trace source-to-sink data flows (untrusted input -> validation/sanitization -> sink) and flag CWE-class issues targeted by CodeQL/SAST tools (injection, path traversal, SSRF, unsafe deserialization, XSS, insecure randomness).
+- Evaluate input validation, state bounds, error handling, failure isolation, and whether automated static analysis (e.g., CodeQL, Semgrep) is configured.
 - Verify that secrets and tokens are isolated in restricted `.env`/secret files (`0600`, diff-suppressed) rather than interpolated inline into main configuration or Compose files where diff suppression would hide non-secret changes.
 - Identify highest-impact operational and security vulnerabilities.
 
