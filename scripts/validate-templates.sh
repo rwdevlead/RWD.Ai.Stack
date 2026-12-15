@@ -60,6 +60,7 @@ check_file_mirror "skills/project-ai-setup/SKILL.md"
 check_file_mirror "skills/refactor-code/SKILL.md"
 check_file_mirror "skills/review/SKILL.md"
 check_file_mirror "skills/secrets-audit/SKILL.md"
+check_file_mirror "skills/security-scan/SKILL.md"
 
 if [ ! -f "$FRAMEWORK_ROOT/.github/pull_request_template.md" ]; then
   echo "  ❌ Missing root .github/pull_request_template.md"

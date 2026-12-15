@@ -103,9 +103,10 @@ When PRs are squash-merged, the branch is collapsed into a single commit and the
 Before opening or requesting review on a pull request, ensure:
 1. **Tests Pass:** All unit and integration tests pass cleanly.
 2. **Lint & Build:** Zero linter errors and zero build warnings.
-3. **Clean Code:** All temporary print statements, debug logging, and commented-out code are removed.
-4. **Memory & Docs:** `.agents/memory/AI_HANDOFF.md` is up-to-date, and relevant READMEs or documentation files are synchronized.
-5. **Up-to-Date Branch:** Branch is rebased or updated against latest base branch (`main`).
+3. **Static Analysis / Security Scan:** Configured CodeQL, SAST, or security linter checks pass with zero new high/critical findings (verify locally when installed, or via `gh pr checks` on GitHub).
+4. **Clean Code:** All temporary print statements, debug logging, and commented-out code are removed.
+5. **Memory & Docs:** `.agents/memory/AI_HANDOFF.md` is up-to-date, and relevant READMEs or documentation files are synchronized.
+6. **Up-to-Date Branch:** Branch is rebased or updated against latest base branch (`main`).
 
 ### Git, API, & GitHub CLI (`gh`) Execution and Server-Side Completion
 - **Standard Git First:** Use native `git` commands (`git status`, `git diff`, `git log`, `git checkout -b`, `git commit`, `git push -u origin <branch>`) for core version-control operations, and standard Git API calls where appropriate.

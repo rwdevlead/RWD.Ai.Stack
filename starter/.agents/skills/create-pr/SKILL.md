@@ -30,6 +30,7 @@ Assemble a complete Pull Request (GitHub) or Merge Request (GitLab / Bitbucket /
 
 Check compliance with `.agents/standards/git-and-pr-standards.md` (or `../../standards/git-and-pr-standards.md` from this plugin if not present in the repo):
 - **Tests & Linter:** Verify tests pass and code lints with zero errors.
+- **Static Analysis / Security Scan:** Confirm configured CodeQL, SAST, or security linter checks pass with zero new high/critical findings (run locally if installed, or verify via `gh pr checks` once pushed).
 - **Hygiene:** Confirm temporary debug code and commented-out code were removed.
 - **Memory & Docs:** Ensure `.agents/memory/AI_HANDOFF.md` is updated (if `.agents/memory/` is used in this repo) and documentation reflects code changes.
 - **Branch Up to Date:** Check if branch is rebased or updated against latest base branch.

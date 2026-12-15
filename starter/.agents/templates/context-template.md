@@ -9,6 +9,7 @@
 - **Core Languages & Frameworks:** 
 - **Database & Storage:** 
 - **Key Libraries / Infrastructure:** 
+- **Static Analysis & Security Tooling:** (e.g., CodeQL, Semgrep, Bandit, Checkov, or `None configured`)
 
 ## 3. Architecture & Core Patterns
 - **Architecture Pattern:** (e.g., Layered Architecture, Modular Monolith, Component-driven)

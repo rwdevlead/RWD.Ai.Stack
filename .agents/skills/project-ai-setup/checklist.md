@@ -12,6 +12,7 @@ Use this checklist with `.agents/skills/project-ai-setup/SKILL.md`.
 - Identify Infrastructure-as-Code (IaC) folders or files (`iac/`, Terraform `*.tf`, or Ansible `playbooks/` / `roles/` / `inventories/`).
 - Identify solution, project, package, or manifest files.
 - Identify build, test, package, deploy, or local service command surfaces.
+- Identify static analysis / SAST configurations (`.github/workflows/codeql*.yml`, `.semgrep*`, `sonar-project.properties`, `.bandit`, `checkov`); if none exist, offer to add a starter config, add to `TODO.md`, or ignore.
 - Identify existing project memory or handoff files.
 
 ## Root AGENTS.md

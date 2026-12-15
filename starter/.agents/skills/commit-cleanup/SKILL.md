@@ -43,6 +43,7 @@ Inspect modified files (`git status` / `git diff`) and perform cleanup:
 ## Step 3 — Memory & Verification
 
 - **Verify Implementation:** Run test suites or build scripts to confirm clean compilation and zero test failures.
+- **Static Analysis / SAST Check:** For functional code changes, run configured local static analysis or security linters (e.g., `codeql`, `semgrep`, `bandit`, `checkov`) if installed (`command -v <cli>`), or run `/security-scan` when security-sensitive code changed.
 - **Update Memory State:** Run the `/handoff` skill to update `.agents/memory/AI_HANDOFF.md` (if `.agents/memory/` is used in this repo).
 - **Log Architectural Decisions:** Record new canonical decisions in `.agents/memory/PROJECT_CONTEXT.md` if milestones were achieved.
 

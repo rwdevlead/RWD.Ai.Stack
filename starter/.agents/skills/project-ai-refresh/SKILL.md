@@ -61,6 +61,7 @@ Treat repository source, tests, configuration, and current standards as more aut
 Identify:
 
 - Missing mandatory standard references (always check the 6 core software standards; conditionally require `ansible-standards.md`, `terraform-standards.md`, `shared-config-standards.md`, and the IaC skills `/new-ansible-role`, `/new-terraform-module`, `/add-infra-host`, `/secrets-audit` **only** when the repository contains `iac/`, Terraform, or Ansible files)
+- Static analysis / SAST coverage: check whether CodeQL or similar SAST tooling (`.github/workflows/codeql*.yml`, `.semgrep*`, `sonar-project.properties`, `.bandit`, `checkov`) is configured and recorded in `PROJECT_CONTEXT.md`. If none is detected and not already noted as ignored or tracked in `TODO.md`, offer the user three choices—(1) add a starter workflow/config, (2) add to `TODO.md`, or (3) ignore—and follow their response.
 - Stale template language
 - Contradictions between root `AGENTS.md` and `.agents/` standards
 - Memory entries that are stale, duplicated, or no longer sourced

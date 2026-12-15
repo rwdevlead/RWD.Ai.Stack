@@ -19,7 +19,7 @@ RWD.Ai.Stack/
 │   ├── memory/                        # Framework context & active session handoff
 │   ├── standards/                     # 9 standards (6 core software + 3 IaC: Ansible, Terraform, Shared Config)
 │   ├── templates/                     # 8 reusable prompt, commit, PR, and IaC templates
-│   ├── skills/                        # 12 agent skills (8 core + 4 IaC)
+│   ├── skills/                        # 13 agent skills (9 core + 4 IaC)
 │   └── examples/                      # Reference examples for few-shot learning
 │
 └── starter/                           # Starter Kit Bundle to COPY into new projects
@@ -44,8 +44,8 @@ Both this repository and projects bootstrapped with `starter/` use a standardize
    - **Core Software Standards (6):** `memory-policy.md`, `coding-standards.md`, `documentation-standards.md`, `code-documentation-standards.md`, `workflow-standards.md`, `git-and-pr-standards.md`.
    - **Infrastructure-as-Code Standards (3, wired conditionally when IaC files exist):** `ansible-standards.md`, `terraform-standards.md`, `shared-config-standards.md`.
 3. **`templates/`**: 8 reusable markdown fragments (`context-template.md`, `handoff-template.md`, `plan-template.md`, `commit-template.md`, `pull-request-template.md`, `ansible-role-readme-template.md`, `ansible-role-skeleton.md`, `terraform-module-readme-template.md`).
-4. **`skills/`**: 12 executable agent skills triggerable via slash commands:
-   - **Core Skills (8):** `/handoff`, `/project-ai-setup`, `/project-ai-refresh`, `/review`, `/refactor-code`, `/generate-docs`, `/commit-cleanup`, `/create-pr`.
+4. **`skills/`**: 13 executable agent skills triggerable via slash commands:
+   - **Core Skills (9):** `/handoff`, `/project-ai-setup`, `/project-ai-refresh`, `/review`, `/refactor-code`, `/generate-docs`, `/commit-cleanup`, `/create-pr`, `/security-scan`.
    - **IaC Skills (4):** `/new-ansible-role`, `/new-terraform-module`, `/add-infra-host`, `/secrets-audit`.
 5. **`examples/`**: Reference code patterns and implementations for agent few-shot learning.
 
@@ -55,7 +55,7 @@ Both this repository and projects bootstrapped with `starter/` use a standardize
 
 ### 1. Install the Plugin (One-Time Setup)
 
-Install `RWD.Ai.Stack` globally so all 12 skills are available in every repository without copying skill files into each project:
+Install `RWD.Ai.Stack` globally so all 13 skills are available in every repository without copying skill files into each project:
 
 ```bash
 # Install from GitHub
